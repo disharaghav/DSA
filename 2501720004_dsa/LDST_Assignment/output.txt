@@ -1,0 +1,139 @@
+
+============================================================
+  TASK 1: Dynamic Array Simulation
+============================================================
+
+Appending 12 elements (initial capacity = 2):
+
+  append(1)  → [1]  (size=1, capacity=2)
+  append(2)  → [1, 2]  (size=2, capacity=2)
+  append(3)  [Resize] Capacity 2 → 4
+  → [1, 2, 3]  (size=3, capacity=4)
+  append(4)  → [1, 2, 3, 4]  (size=4, capacity=4)
+  append(5)  [Resize] Capacity 4 → 8
+  → [1, 2, 3, 4, 5]  (size=5, capacity=8)
+  append(6)  → [1, 2, 3, 4, 5, 6]  (size=6, capacity=8)
+  append(7)  → [1, 2, 3, 4, 5, 6, 7]  (size=7, capacity=8)
+  append(8)  → [1, 2, 3, 4, 5, 6, 7, 8]  (size=8, capacity=8)
+  append(9)  [Resize] Capacity 8 → 16
+  → [1, 2, 3, 4, 5, 6, 7, 8, 9]  (size=9, capacity=16)
+  append(10)  → [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  (size=10, capacity=16)
+  append(11)  → [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]  (size=11, capacity=16)
+  append(12)  → [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]  (size=12, capacity=16)
+
+Popping 3 elements:
+  pop() returned 12 → [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]  (size=11, capacity=16)
+  pop() returned 11 → [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  (size=10, capacity=16)
+  pop() returned 10 → [1, 2, 3, 4, 5, 6, 7, 8, 9]  (size=9, capacity=16)
+
+============================================================
+  TASK 2: Linked List Operations
+============================================================
+
+--- Singly Linked List ---
+
+Insert 10, 20, 30 at beginning:
+  SLL: 10
+  SLL: 20 → 10
+  SLL: 30 → 20 → 10
+
+Insert 40, 50, 60 at end:
+  SLL: 30 → 20 → 10 → 40
+  SLL: 30 → 20 → 10 → 40 → 50
+  SLL: 30 → 20 → 10 → 40 → 50 → 60
+
+Delete by value 20:
+  SLL: 30 → 10 → 40 → 50 → 60
+
+Delete by value 40:
+  SLL: 30 → 10 → 50 → 60
+
+Delete non-existent value 99:
+  [Delete] Value 99 not found in list.
+
+--- Doubly Linked List ---
+
+Insert 1, 2, 3, 4, 5 at end:
+  DLL: 1 ⇄ 2 ⇄ 3 ⇄ 4 ⇄ 5
+
+Insert 99 after node with value 3:
+  DLL: 1 ⇄ 2 ⇄ 3 ⇄ 99 ⇄ 4 ⇄ 5
+
+Insert 77 after node with value 5 (tail):
+  DLL: 1 ⇄ 2 ⇄ 3 ⇄ 99 ⇄ 4 ⇄ 5 ⇄ 77
+
+Delete at position 1 (0-based):
+  [Delete at pos 1] Deleted: 2
+  DLL: 1 ⇄ 3 ⇄ 99 ⇄ 4 ⇄ 5 ⇄ 77
+
+Delete at position 0 (head):
+  [Delete at pos 0] Deleted: 1
+  DLL: 3 ⇄ 99 ⇄ 4 ⇄ 5 ⇄ 77
+
+Delete at last position (5):
+  [Delete] Position 5 out of range.
+  DLL: 3 ⇄ 99 ⇄ 4 ⇄ 5 ⇄ 77
+
+============================================================
+  TASK 3: Stack & Queue from Scratch
+============================================================
+
+--- Stack (LIFO) using SinglyLinkedList ---
+
+Push 10, 20, 30, 40:
+  push(10) → Stack (top → bottom): 10
+  push(20) → Stack (top → bottom): 20 → 10
+  push(30) → Stack (top → bottom): 30 → 20 → 10
+  push(40) → Stack (top → bottom): 40 → 30 → 20 → 10
+
+peek() → 40
+
+Pop all elements:
+  pop() → 40   |  Stack (top → bottom): 30 → 20 → 10
+  pop() → 30   |  Stack (top → bottom): 20 → 10
+  pop() → 20   |  Stack (top → bottom): 10
+  pop() → 10   |  Stack (top → bottom): (empty)
+
+Attempt pop on empty stack:
+  Exception caught: Stack underflow: pop from empty stack
+
+--- Queue (FIFO) using SinglyLinkedList ---
+
+Enqueue 'A', 'B', 'C', 'D':
+  enqueue(A) → Queue (front → rear): A
+  enqueue(B) → Queue (front → rear): A → B
+  enqueue(C) → Queue (front → rear): A → B → C
+  enqueue(D) → Queue (front → rear): A → B → C → D
+
+front() → A
+
+Dequeue all elements:
+  dequeue() → A   |  Queue (front → rear): B → C → D
+  dequeue() → B   |  Queue (front → rear): C → D
+  dequeue() → C   |  Queue (front → rear): D
+  dequeue() → D   |  Queue (front → rear): (empty)
+
+Attempt dequeue on empty queue:
+  Exception caught: Queue underflow: dequeue from empty queue
+
+============================================================
+  TASK 4: Balanced Parentheses Checker
+============================================================
+
+  Expression           Expected         Result           Pass?
+  -------------------- ---------------- ---------------- ------
+  "([])"               Balanced         Balanced         ✓
+  "([)]"               Not balanced     Not balanced     ✓
+  "((("                Not balanced     Not balanced     ✓
+  ""                   Balanced         Balanced         ✓
+  "{[()]}"             Balanced         Balanced         ✓
+  "{[(])}"             Not balanced     Not balanced     ✓
+  "()[]{}"             Balanced         Balanced         ✓
+  ")"                  Not balanced     Not balanced     ✓
+
+  All tests passed: True
+
+============================================================
+  All tasks completed successfully.
+============================================================
+
